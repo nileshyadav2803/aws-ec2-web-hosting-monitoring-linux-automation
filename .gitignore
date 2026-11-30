@@ -1,0 +1,22 @@
+# Secrets and credentials
+*.pem
+*.ppk
+.env
+.env.*
+.aws/
+credentials
+config
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+aws-automation-env/
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

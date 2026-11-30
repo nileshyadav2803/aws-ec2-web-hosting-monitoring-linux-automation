@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="A hands-on AWS project by Nilesh Indradev Yadav covering EC2 web hosting, Docker and Nginx deployment, CloudWatch monitoring, SNS email notifications, Linux automation and incident troubleshooting.">
+  <meta name="author" content="Nilesh Indradev Yadav">
+  <title>AWS EC2 Web Hosting, Docker Deployment &amp; Linux Automation | Nilesh Yadav</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Cpath d='M20 44h26a10 10 0 0 0 1-20 16 16 0 0 0-30 4 8 8 0 0 0 3 16Z' fill='none' stroke='%235aa9ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AWS EC2 Web Hosting, Docker Deployment &amp; Linux Automation | Nilesh Yadav">
+  <meta property="og:description" content="A hands-on AWS project by Nilesh Indradev Yadav covering EC2 web hosting, Docker and Nginx deployment, CloudWatch monitoring, SNS email notifications, Linux automation and incident troubleshooting.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AWS EC2 Web Hosting, Docker Deployment &amp; Linux Automation | Nilesh Yadav">
+  <meta name="twitter:description" content="A hands-on AWS project by Nilesh Indradev Yadav covering EC2 web hosting, Docker and Nginx deployment, CloudWatch monitoring, SNS email notifications, Linux automation and incident troubleshooting.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="header-label" href="#home" aria-label="Back to project home">
+        <strong>AWS PROJECT SHOWCASE</strong>
+        <span>PORTFOLIO · CLOUD OPERATIONS</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#implementation">Workflow</a>
+        <a href="#monitoring">Monitoring</a>
+        <a href="#automation">Automation</a>
+        <a href="#evidence">Evidence</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Connect <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation"><div class="container mobile-nav-row"><a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#implementation">Workflow</a><a href="#monitoring">Monitoring</a><a href="#automation">Automation</a><a href="#evidence">Evidence</a><a href="#cleanup">AWS cleanup</a></div></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="status-dot"></span> HANDS-ON CLOUD &amp; LINUX PROJECT</div>
+          <p class="hero-overline">PROJECT BY</p>
+          <h1>Nilesh Indradev Yadav</h1>
+          <div class="hero-socials">
+            <a href="https://www.linkedin.com/in/nilesh-yadav-922951349" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+            <a href="https://github.com/nileshyadav2803" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+          </div>
+          <div class="hero-rule"></div>
+          <p class="project-label">AWS · EC2 · DOCKER · LINUX OPERATIONS</p>
+          <h2 class="hero-title">AWS EC2 Web Hosting,<br><span>Docker Deployment,</span><br>Monitoring &amp; Linux Automation</h2>
+          <p class="hero-description">A practical cloud operations project: build and containerize a static website, deploy it on Amazon EC2, monitor server resources, verify email alerts, automate routine health checks and troubleshoot container incidents.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#architecture">Explore the architecture <span>↓</span></a>
+            <a class="button button-quiet" href="#evidence">View implementation evidence</a>
+          </div>
+          <div class="hero-status"><span class="status-pill"><i></i> PROJECT COMPLETED</span><span>EC2 environment decommissioned after testing</span></div>
+        </div>
+
+        <div class="hero-visual" aria-label="Illustration of a containerized AWS web hosting architecture">
+          <div class="visual-grid"></div>
+          <div class="visual-orbit orbit-a"></div>
+          <div class="visual-orbit orbit-b"></div>
+          <div class="cloud-card">
+            <div class="cloud-symbol" aria-hidden="true">
+              <svg viewBox="0 0 96 64" fill="none"><path d="M24 51h49a15 15 0 0 0 1-30A25 25 0 0 0 26 26a13 13 0 0 0-2 25Z" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M48 30v25m-9-9 9 9 9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span>AWS CLOUD</span>
+            <small>ap-southeast-2 · Sydney</small>
+          </div>
+          <div class="server-card">
+            <div class="server-top"><span class="server-led"></span><span>EC2 INSTANCE</span><b>t3.micro</b></div>
+            <div class="server-line"><span class="server-icon">▦</span><div><strong>Amazon Linux 2023</strong><small>Linux server</small></div></div>
+            <div class="server-line"><span class="server-icon docker-icon">◈</span><div><strong>Docker container</strong><small>Nginx · HTTP :80</small></div></div>
+            <div class="server-line"><span class="server-icon web-icon">⌘</span><div><strong>Static website</strong><small>HTML · CSS</small></div></div>
+          </div>
+          <div class="visual-tag tag-monitor"><span>◉</span> CloudWatch monitoring</div>
+          <div class="visual-tag tag-alert"><span>✉</span> SNS email alerts</div>
+          <div class="visual-caption"><span></span> BUILD · DEPLOY · MONITOR · TROUBLESHOOT</div>
+        </div>
+      </div>
+      <div class="hero-bottom container">
+        <div><span class="micro-label">CLOUD PLATFORM</span><strong>Amazon Web Services</strong></div>
+        <div><span class="micro-label">COMPUTE</span><strong>EC2 · Amazon Linux 2023</strong></div>
+        <div><span class="micro-label">CONTAINER</span><strong>Docker · Nginx</strong></div>
+        <div><span class="micro-label">AUTOMATION</span><strong>Bash · Python · Cron</strong></div>
+      </div>
+    </section>
+
+    <section class="section container" id="overview">
+      <div class="section-heading">
+        <div><p class="section-kicker">01 / PROJECT OVERVIEW</p><h2>From local build to cloud operations</h2></div>
+        <p class="section-intro">The project brings together deployment, observability, operational scripting and hands-on troubleshooting in one documented AWS environment.</p>
+      </div>
+      <div class="overview-grid">
+        <article class="surface overview-main">
+          <span class="card-label">PROJECT OBJECTIVE</span>
+          <h3>Host a containerized website and operate the server behind it.</h3>
+          <p>The website was developed locally on Windows 11, packaged into a Docker image with Nginx, pushed to Docker Hub and deployed on an Amazon Linux 2023 EC2 instance. CloudWatch metrics and alarms, SNS email notifications, Bash checks, Python/Boto3 queries and Cron scheduling were then configured and verified.</p>
+          <div class="objective-note"><span class="note-icon">◎</span><span>Core focus: practical AWS infrastructure, Linux administration and entry-level cloud support operations.</span></div>
+        </article>
+        <article class="surface objectives-card">
+          <span class="card-label">PROJECT OBJECTIVES</span>
+          <ul class="check-list">
+            <li>Build and publish a Dockerized Nginx website.</li>
+            <li>Launch and administer an EC2 Linux instance.</li>
+            <li>Collect CPU, memory and disk metrics.</li>
+            <li>Configure threshold alarms and SNS email alerts.</li>
+            <li>Automate routine checks with Bash and Cron.</li>
+            <li>Query AWS resources using Python and Boto3.</li>
+            <li>Investigate and recover from container downtime.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="fact-grid">
+        <article class="fact-card"><span>01</span><strong>35</strong><small>Numbered implementation screenshots</small></article>
+        <article class="fact-card"><span>02</span><strong>3</strong><small>CloudWatch alarms configured</small></article>
+        <article class="fact-card"><span>03</span><strong>5 min</strong><small>Bash health-check schedule</small></article>
+        <article class="fact-card"><span>04</span><strong>2</strong><small>Documented Docker recovery scenarios</small></article>
+      </div>
+      <p class="disclosure-note"><strong>Project status:</strong> The deployment and tests were completed, evidence was captured, and the EC2 instance and project resources were subsequently cleaned up to avoid unnecessary ongoing usage. The original EC2 website endpoint is therefore not currently live. This refreshed portfolio page is a documentation update prepared after decommissioning; this revision has not been redeployed to EC2.</p>
+    </section>
+
+    <section class="section section-dark" id="architecture">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">02 / SOLUTION ARCHITECTURE</p><h2>How the project components connect</h2></div>
+          <p class="section-intro">The image registry distributes the container; the EC2 host serves the website; CloudWatch and SNS support operational visibility and notifications.</p>
+        </div>
+        <div class="architecture-shell surface">
+          <div class="architecture-heading"><span class="live-indicator"></span> APPLICATION DEPLOYMENT PATH <span class="architecture-caption">HISTORICAL DEPLOYMENT FLOW</span></div>
+          <div class="architecture-flow">
+            <article class="architecture-node node-local"><span class="node-step">01 · DEVELOPMENT</span><div class="node-symbol">⌘</div><h3>Windows 11</h3><p>VS Code · HTML · CSS<br>Docker Desktop</p></article>
+            <div class="flow-link"><small>BUILD &amp; PUSH</small><b>→</b></div>
+            <article class="architecture-node node-registry"><span class="node-step">02 · REGISTRY</span><div class="node-symbol">▤</div><h3>Docker Hub</h3><p>Public image repository<br>Tag · Push · Pull</p></article>
+            <div class="flow-link"><small>PULL</small><b>→</b></div>
+            <article class="architecture-node node-aws"><span class="node-step">03 · COMPUTE</span><div class="node-symbol">☁</div><h3>AWS EC2</h3><p>Amazon Linux 2023<br>Docker Engine</p></article>
+            <div class="flow-link"><small>HTTP :80</small><b>→</b></div>
+            <article class="architecture-node node-browser"><span class="node-step">04 · DELIVERY</span><div class="node-symbol">◎</div><h3>Nginx website</h3><p>Static HTML/CSS<br>Browser access</p></article>
+          </div>
+          <div class="architecture-foot"><span class="foot-mark">↳</span><p><strong>Administration:</strong> MobaXterm SSH connected to the EC2 Linux host. Docker Hub handled image distribution; SSH was used for remote server administration.</p></div>
+        </div>
+        <div class="architecture-lower">
+          <article class="support-path"><div class="support-icon">◉</div><div><span class="card-label">MONITORING &amp; ALERTING PATH</span><h3>EC2 metrics → CloudWatch → Alarm → SNS → Email</h3><p>EC2 supplied CPU utilization; the CloudWatch Agent published memory and disk metrics. Configured alarms evaluated thresholds and sent notifications through the confirmed SNS email subscription.</p></div></article>
+          <article class="support-path"><div class="support-icon">⌁</div><div><span class="card-label">LINUX AUTOMATION PATH</span><h3>Bash health check → Cron → Local log file</h3><p>Cron ran the Bash health-check script every five minutes and appended standard output and errors to a local log file on EC2.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="technology">
+      <div class="section-heading">
+        <div><p class="section-kicker">03 / TECHNOLOGY STACK</p><h2>Tools used and what they did</h2></div>
+        <p class="section-intro">A practical set of cloud, container, Linux and scripting tools used during the completed implementation.</p>
+      </div>
+      <div class="tech-grid">
+        <article class="tech-card"><div class="tech-icon aws-icon">☁</div><div><h3>AWS EC2</h3><p>Virtual Linux server in Sydney region (ap-southeast-2).</p><span>Cloud compute</span></div></article>
+        <article class="tech-card"><div class="tech-icon docker-icon">◈</div><div><h3>Docker</h3><p>Built, tagged, pushed and ran the Nginx website image.</p><span>Containerization</span></div></article>
+        <article class="tech-card"><div class="tech-icon">▤</div><div><h3>Docker Hub</h3><p>Stored the published image for retrieval by EC2.</p><span>Image registry</span></div></article>
+        <article class="tech-card"><div class="tech-icon">◉</div><div><h3>CloudWatch</h3><p>Displayed metrics and evaluated CPU, memory and disk alarms.</p><span>Monitoring</span></div></article>
+        <article class="tech-card"><div class="tech-icon">✉</div><div><h3>Amazon SNS</h3><p>Delivered CloudWatch alarm notifications to a confirmed email subscription.</p><span>Notifications</span></div></article>
+        <article class="tech-card"><div class="tech-icon">$_</div><div><h3>Linux &amp; Bash</h3><p>Server administration and repeatable health-check commands.</p><span>Operations</span></div></article>
+        <article class="tech-card"><div class="tech-icon python-icon">Py</div><div><h3>Python &amp; Boto3</h3><p>Read EC2 instance information and CloudWatch alarm states.</p><span>AWS SDK</span></div></article>
+        <article class="tech-card"><div class="tech-icon">◷</div><div><h3>Cron</h3><p>Scheduled the Bash health-check task at five-minute intervals.</p><span>Scheduling</span></div></article>
+        <article class="tech-card"><div class="tech-icon">⌘</div><div><h3>HTML &amp; CSS</h3><p>Created the static website served by the Nginx container.</p><span>Web development</span></div></article>
+        <article class="tech-card"><div class="tech-icon mobaxterm-icon">SSH</div><div><h3>MobaXterm</h3><p>Used from Windows to connect to the Amazon Linux EC2 instance over SSH and perform remote server administration.</p><span>SSH client · Remote access</span></div></article>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="implementation">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">04 / IMPLEMENTATION WORKFLOW</p><h2>Eight phases from build to cleanup</h2></div>
+          <p class="section-intro">The sequence below reflects the work that was carried out and verified during the project.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item"><div class="timeline-number">01</div><div class="timeline-body"><span class="timeline-tag">LOCAL DEVELOPMENT</span><h3>Prepare the website and project files</h3><p>Created the static HTML/CSS website on Windows 11, organized its files and tested it in a local browser.</p><div class="tag-row"><span>Windows 11</span><span>VS Code</span><span>HTML</span><span>CSS</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-number">02</div><div class="timeline-body"><span class="timeline-tag">CONTAINER BUILD</span><h3>Package the site with Docker and Nginx</h3><p>Used the <code>nginx:alpine</code> base image, copied the website into Nginx's web root and exposed container port 80.</p><div class="tag-row"><span>Dockerfile</span><span>Nginx</span><span>Docker Desktop</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-number">03</div><div class="timeline-body"><span class="timeline-tag">IMAGE REGISTRY</span><h3>Publish and verify the Docker image</h3><p>Pushed the tagged image to Docker Hub and verified the repository and published image.</p><div class="tag-row"><span>Docker Hub</span><span>Image tag v1</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-number">04</div><div class="timeline-body"><span class="timeline-tag">AWS COMPUTE</span><h3>Launch EC2 and deploy the website</h3><p>Launched a t3.micro Amazon Linux 2023 instance in Sydney, connected through SSH, installed Docker, pulled the image and started the Nginx container.</p><div class="tag-row"><span>EC2</span><span>Amazon Linux 2023</span><span>MobaXterm SSH</span><span>Security Group</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-number">05</div><div class="timeline-body"><span class="timeline-tag">OBSERVABILITY</span><h3>Configure CloudWatch monitoring</h3><p>Attached the EC2 role, installed and configured the CloudWatch Agent, and verified memory and disk metrics alongside the standard EC2 CPU metric.</p><div class="tag-row"><span>IAM</span><span>CloudWatch Agent</span><span>Metrics</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-number">06</div><div class="timeline-body"><span class="timeline-tag">ALERTING</span><h3>Create alarms and confirm SNS delivery</h3><p>Created CPU, memory and disk alarms with an 80% threshold and connected alarm actions to an SNS email subscription. A manual alarm-state test confirmed email delivery.</p><div class="tag-row"><span>CloudWatch Alarms</span><span>SNS</span><span>Email</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-number">07</div><div class="timeline-body"><span class="timeline-tag">LINUX AUTOMATION &amp; TROUBLESHOOTING</span><h3>Automate checks and recover from incidents</h3><p>Created a Bash health-check script, scheduled it with Cron, queried AWS status using Python/Boto3 and practiced two Docker container recovery scenarios.</p><div class="tag-row"><span>Bash</span><span>Python</span><span>Boto3</span><span>Cron</span><span>Docker logs</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-number">08</div><div class="timeline-body"><span class="timeline-tag">COST-AWARE CLEANUP</span><h3>Decommission project resources</h3><p>Terminated the EC2 instance, checked for leftover storage and IP resources, and removed the project alarms, SNS topic, IAM role and Security Group. The remaining VPC was retained.</p><div class="tag-row"><span>Resource cleanup</span><span>Cost awareness</span><span>Evidence preserved</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="deployment">
+      <div class="section-heading">
+        <div><p class="section-kicker">05 / DOCKER DEPLOYMENT</p><h2>The container image lifecycle</h2></div>
+        <p class="section-intro">A repeatable build-and-publish workflow moved the same tested image from the local machine to EC2.</p>
+      </div>
+      <div class="image-lifecycle">
+        <article><span>01</span><h3>Build</h3><p>Create the image from the project Dockerfile and website directory.</p><code>docker build -t aws-ec2-web-host:v1 .</code></article>
+        <article><span>02</span><h3>Test locally</h3><p>Run a local container and inspect the site through the mapped host port.</p><code>docker run -p 8080:80</code></article>
+        <article><span>03</span><h3>Push to registry</h3><p>Publish the tagged image to the Docker Hub repository.</p><code>docker push nileshyadavny/aws-ec2-web-host:v1</code></article>
+        <article><span>04</span><h3>Pull and run on EC2</h3><p>Retrieve the image on EC2 and serve it through container port 80.</p><code>docker pull · docker run</code></article>
+      </div>
+      <div class="image-reference surface"><div><span class="card-label">PUBLISHED DOCKER IMAGE</span><strong>nileshyadavny/aws-ec2-web-host:v1</strong><small>Docker Hub image used for the EC2 deployment</small></div><a href="https://hub.docker.com/r/nileshyadavny/aws-ec2-web-host" target="_blank" rel="noopener noreferrer">View Docker Hub repository ↗</a></div>
+      <div class="note-banner"><span>i</span><p><strong>Deployment lifecycle note:</strong> The EC2 instance was intentionally terminated after the practical work and evidence capture. The image repository and local source project are retained; the EC2 website endpoint is no longer active.</p></div>
+    </section>
+
+    <section class="section section-dark" id="monitoring">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">06 / CLOUDWATCH MONITORING</p><h2>Observe three important server signals</h2></div>
+          <p class="section-intro">The project used the standard EC2 CPU metric and the CloudWatch Agent for guest operating-system memory and disk metrics.</p>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>01 / COMPUTE</span><b>EC2</b></div><div class="metric-symbol">CPU</div><h3>CPU utilization</h3><p>Standard EC2 metric used to observe processor utilization.</p><span class="metric-source">AWS / EC2 metric</span></article>
+          <article class="metric-card"><div class="metric-top"><span>02 / MEMORY</span><b>AGENT</b></div><div class="metric-symbol">RAM</div><h3>Memory used percent</h3><p>Guest operating-system memory metric collected by the CloudWatch Agent.</p><span class="metric-source">mem_used_percent</span></article>
+          <article class="metric-card"><div class="metric-top"><span>03 / STORAGE</span><b>AGENT</b></div><div class="metric-symbol">DISK</div><h3>Disk used percent</h3><p>Filesystem usage metric collected for the root filesystem.</p><span class="metric-source">disk_used_percent · / · xfs</span></article>
+        </div>
+        <div class="alarm-config surface">
+          <div><span class="card-label">CONFIGURED ALARM RULE</span><h3>Shared evaluation settings</h3><p>Each of the three project alarms used the same threshold and evaluation configuration.</p></div>
+          <div class="alarm-values">
+            <div><span>Threshold</span><strong>&gt; 80%</strong></div>
+            <div><span>Period</span><strong>5 minutes</strong></div>
+            <div><span>Evaluation window</span><strong>10 minutes</strong></div>
+            <div><span>Datapoints to alarm</span><strong>2 of 2</strong></div>
+            <div><span>Statistic</span><strong>Average</strong></div>
+            <div><span>Missing data</span><strong>Missing</strong></div>
+          </div>
+        </div>
+        <div class="state-explainer">
+          <div><span class="state-dot state-ok"></span><strong>OK</strong><p>The latest evaluated data does not breach the alarm condition.</p></div>
+          <div><span class="state-dot state-alarm"></span><strong>ALARM</strong><p>The configured evaluation condition has been met.</p></div>
+          <div><span class="state-dot state-missing"></span><strong>INSUFFICIENT_DATA</strong><p>There is not enough data to determine the alarm state.</p></div>
+        </div>
+        <p class="monitoring-caveat">Alarm actions delivered notifications; they did not automatically restart the Docker container or remediate the server.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="notification-test">
+      <div class="section-heading">
+        <div><p class="section-kicker">07 / SNS EMAIL NOTIFICATION TEST</p><h2>Verify the alert delivery path safely</h2></div>
+        <p class="section-intro">A manual CloudWatch alarm-state change was used to test the configured alarm action and email notification path.</p>
+      </div>
+      <div class="notification-grid">
+        <article class="surface notification-main">
+          <span class="card-label">CLOUDSHELL TEST COMMAND</span>
+          <h3>Manually set the memory alarm state to ALARM</h3>
+          <pre><code>aws cloudwatch set-alarm-state \
+  --alarm-name "AWS-Project-High-Memory-Alarm" \
+  --state-value ALARM \
+  --state-reason "Testing CloudWatch alarm notification"</code></pre>
+          <ol class="numbered-steps">
+            <li>Confirm the correct AWS account and Sydney region.</li>
+            <li>Check that the target alarm exists and its alarm actions are enabled.</li>
+            <li>Confirm the SNS email subscription was already verified.</li>
+            <li>Run the command in AWS CloudShell and observe the alarm state.</li>
+            <li>Check the inbox for the CloudWatch alarm state-change email.</li>
+          </ol>
+        </article>
+        <aside class="surface safety-card">
+          <div class="safety-heading"><span>!</span><div><span class="card-label">SAFETY &amp; TEST SCOPE</span><h3>What this test proves</h3></div></div>
+          <ul class="safety-list">
+            <li>It manually changes the alarm state for notification testing.</li>
+            <li>It does not generate CPU load or consume additional RAM intentionally.</li>
+            <li>It does not prove that a real memory metric crossed 80%.</li>
+            <li>Use the exact alarm name and region; do not run against an unrelated production alarm.</li>
+            <li>Check the resulting notification and state, then remove test resources during cleanup.</li>
+          </ul>
+          <div class="test-result"><span class="result-check">✓</span><div><strong>Observed result</strong><p>The alarm entered ALARM, the notification email arrived showing the OK → ALARM change, and the alarm later returned to OK.</p></div></div>
+        </aside>
+      </div>
+      <div class="honesty-callout"><strong>Important distinction:</strong> This was a successful manual alarm-action-to-SNS/email workflow test. It was not a real memory threshold breach, a RAM stress test or proof of automatic incident remediation.</div>
+    </section>
+
+    <section class="section section-tint" id="automation">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">08 / LINUX &amp; PYTHON AUTOMATION</p><h2>Small scripts for repeatable operations</h2></div>
+          <p class="section-intro">Two scripts served different purposes: a scheduled Linux health report and a manually run AWS status query.</p>
+        </div>
+        <div class="automation-panels">
+          <article class="surface code-panel">
+            <div class="code-panel-head"><div><span class="card-label">SCRIPT 01</span><h3>Bash server health check</h3></div><span class="language-badge">BASH</span></div>
+            <p>Reports uptime/load, memory, root filesystem usage, Docker container status and the local website HTTP response.</p>
+            <pre><code>#!/bin/bash
+
+echo "===== EC2 SERVER HEALTH CHECK ====="
+
+echo ""
+echo "--- Server Uptime &amp; Load ---"
+uptime
+
+echo ""
+echo "--- Memory Usage ---"
+free -h
+
+echo ""
+echo "--- Disk Usage ---"
+df -h /
+
+echo ""
+echo "--- Docker Container Status ---"
+docker ps -a
+
+echo ""
+echo "--- Website HTTP Status ---"
+curl -I http://localhost</code></pre>
+            <div class="schedule-box"><span class="schedule-icon">◷</span><div><strong>Cron schedule · every 5 minutes</strong><code>*/5 * * * * /home/ec2-user/scripts/health_checks.sh &gt;&gt; /home/ec2-user/scripts/health_check.log 2&gt;&amp;1</code></div></div>
+          </article>
+          <article class="surface code-panel">
+            <div class="code-panel-head"><div><span class="card-label">SCRIPT 02</span><h3>Read-only AWS status query</h3></div><span class="language-badge python-badge">PYTHON</span></div>
+            <p>Uses Boto3 to retrieve EC2 instance details and CloudWatch metric alarm states in the Sydney region.</p>
+            <pre><code>import boto3
+
+region = "ap-southeast-2"
+
+ec2 = boto3.client("ec2", region_name=region)
+cloudwatch = boto3.client("cloudwatch", region_name=region)
+
+print("===== EC2 INSTANCE INFORMATION =====")
+response = ec2.describe_instances()
+
+for reservation in response["Reservations"]:
+    for instance in reservation["Instances"]:
+        print("Instance ID:", instance["InstanceId"])
+        print("State:", instance["State"]["Name"])
+        print("Instance Type:", instance["InstanceType"])
+        print("")
+
+print("===== CLOUDWATCH ALARM STATUS =====")
+alarms = cloudwatch.describe_alarms()
+
+for alarm in alarms["MetricAlarms"]:
+    print("Alarm:", alarm["AlarmName"])
+    print("Status:", alarm["StateValue"])
+    print("")</code></pre>
+            <div class="schedule-box schedule-manual"><span class="schedule-icon">▶</span><div><strong>Execution mode · manual</strong><p>The Python script was run manually. Cron was configured for the Bash health-check script only.</p></div></div>
+            <div class="permission-note"><strong>Permissions troubleshooting:</strong> the first EC2 API query returned <code>UnauthorizedOperation</code>. The EC2 role was updated with the required EC2 read-only permission, after which the script returned instance and alarm details successfully.</div>
+          </article>
+        </div>
+        <div class="automation-limitations"><strong>Scope and limitations:</strong> The Bash script is report-only; it has no threshold evaluation, alerting or automatic remediation. Its output was appended to a local EC2 log file, not forwarded to CloudWatch Logs. The Python script queried AWS APIs and was not scheduled by Cron.</div>
+      </div>
+    </section>
+
+    <section class="section container" id="troubleshooting">
+      <div class="section-heading">
+        <div><p class="section-kicker">09 / INCIDENT TROUBLESHOOTING</p><h2>Diagnose first, recover and verify</h2></div>
+        <p class="section-intro">Two controlled recovery exercises practiced checking actual state, inspecting logs and confirming service restoration.</p>
+      </div>
+      <div class="incident-grid">
+        <article class="incident-card">
+          <div class="incident-top"><span>CASE 01</span><b>EC2 STOP / START</b></div>
+          <h3>Recover the container after an EC2 restart</h3>
+          <div class="incident-step"><strong>Observation</strong><p>After the EC2 instance was stopped and started, the container still existed but was in an Exited state. The public IP also changed.</p></div>
+          <div class="incident-step"><strong>Recovery</strong><p>Checked containers with <code>docker ps -a</code>, started the existing container with <code>docker start aws-ec2-web-host</code> and verified it with <code>docker ps</code>.</p></div>
+          <div class="incident-outcome"><span>✓</span> Website access was restored using the new public IP.</div>
+          <p class="incident-caveat">Automatic container restart was not configured or verified in this exercise; recovery was performed manually.</p>
+        </article>
+        <article class="incident-card">
+          <div class="incident-top"><span>CASE 02</span><b>CONTROLLED CONTAINER STOP</b></div>
+          <h3>Investigate and recover deliberate Docker downtime</h3>
+          <div class="incident-step"><strong>Observation</strong><p>The container was intentionally stopped with <code>docker stop</code>; the website became inaccessible and the container showed Exited.</p></div>
+          <div class="incident-step"><strong>Recovery</strong><p>Reviewed Nginx output with <code>docker logs</code>, started the container again and checked the container state and browser response.</p></div>
+          <div class="incident-outcome"><span>✓</span> The website responded again after the container was restarted.</div>
+          <p class="incident-caveat">The downtime was deliberately simulated for troubleshooting practice; it was not an unexpected production incident.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-dark cleanup-section" id="cleanup">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">10 / FINAL AWS RESOURCE CLEANUP</p><h2>Decommission responsibly after testing</h2></div>
+          <p class="section-intro">After evidence capture, project resources were reviewed and removed where appropriate to reduce the risk of unnecessary ongoing charges.</p>
+        </div>
+        <div class="cleanup-table-wrap">
+          <table class="cleanup-table">
+            <thead><tr><th>Resource</th><th>Final action / observation</th><th>Reason</th></tr></thead>
+            <tbody>
+              <tr><td>EC2 instance</td><td><span class="table-status removed">Terminated</span></td><td>Stop compute usage after project completion.</td></tr>
+              <tr><td>EBS volumes</td><td><span class="table-status clear">None found</span></td><td>No project volume remained to delete.</td></tr>
+              <tr><td>EBS snapshots</td><td><span class="table-status clear">None found</span></td><td>No project snapshot was listed.</td></tr>
+              <tr><td>Elastic IP</td><td><span class="table-status clear">None found</span></td><td>No allocated project address remained.</td></tr>
+              <tr><td>CloudWatch alarms</td><td><span class="table-status removed">3 deleted</span></td><td>Remove project alarm resources after testing.</td></tr>
+              <tr><td>SNS topic</td><td><span class="table-status removed">Deleted</span></td><td>Remove the project notification topic after deleting alarms.</td></tr>
+              <tr><td>IAM role</td><td><span class="table-status removed">EC2-CloudWatch-Role deleted</span></td><td>Remove the project-specific EC2 role.</td></tr>
+              <tr><td>Security Group</td><td><span class="table-status removed">AWS-Web-Server-SG deleted</span></td><td>Remove the project firewall rules.</td></tr>
+              <tr><td>VPC</td><td><span class="table-status retained">One retained</span></td><td>Retain the remaining VPC; do not remove default or shared networking casually.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cleanup-bottom">
+          <article><span class="cleanup-icon">◎</span><div><h3>Why cleanup matters</h3><p>Terminating compute and removing unused billable resources helps avoid accidental ongoing usage. A budget alert is a notification, not a hard spending cap.</p></div></article>
+          <article><span class="cleanup-icon">✓</span><div><h3>Preserve project evidence</h3><p>Local source files, Docker Hub image, screenshots and scripts were retained for the GitHub portfolio and personal study material.</p></div></article>
+        </div>
+        <p class="billing-note"><strong>Billing note:</strong> Resource cleanup prevents future usage from those removed resources, but it does not erase charges already accrued. The account billing overview and Cost Explorer were reviewed after cleanup; displayed account credits and costs are intentionally not published on this portfolio page.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="evidence">
+      <div class="section-heading">
+        <div><p class="section-kicker">11 / ORIGINAL IMPLEMENTATION EVIDENCE</p><h2>Project screenshots</h2></div>
+        <p class="section-intro">The gallery uses original screenshots captured during the practical work. Select any image to open it at full size.</p>
+      </div>
+      <div class="evidence-intro"><span class="evidence-count">35</span><div><strong>Numbered evidence screenshots</strong><p>Local build, Docker Hub, EC2 deployment, monitoring, SNS, incident recovery and automation.</p></div></div>
+
+      <div class="evidence-group">
+        <div class="evidence-group-title"><span>01</span><h3>Local build &amp; container registry</h3><p>S01–S08</p></div>
+        <div class="evidence-grid">
+          <figure class="evidence-card" id="shot-S01"><a href="#view-S01" aria-label="Open S01 full size"><img src="screenshots/S01-initial%20structure.png" alt="S01: Initial project folder structure" loading="lazy" decoding="async"></a><figcaption><b>S01</b><span>Initial project structure</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S02"><a href="#view-S02" aria-label="Open S02 full size"><img src="screenshots/S02-web-running-local.png" alt="S02: Website running locally" loading="lazy" decoding="async"></a><figcaption><b>S02</b><span>Website running locally</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S03"><a href="#view-S03" aria-label="Open S03 full size"><img src="screenshots/S03-Dockerfile-configuration.png" alt="S03: Dockerfile configuration" loading="lazy" decoding="async"></a><figcaption><b>S03</b><span>Dockerfile configuration</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S04"><a href="#view-S04" aria-label="Open S04 full size"><img src="screenshots/S04-docker-container-running.png" alt="S04: Docker container running" loading="lazy" decoding="async"></a><figcaption><b>S04</b><span>Docker container running</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S05"><a href="#view-S05" aria-label="Open S05 full size"><img src="screenshots/S05-Docker-web-running%20.png" alt="S05: Website served from local Docker container" loading="lazy" decoding="async"></a><figcaption><b>S05</b><span>Website served by Docker</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S06"><a href="#view-S06" aria-label="Open S06 full size"><img src="screenshots/S06-DockerHub-repository-created.png" alt="S06: Docker Hub repository created" loading="lazy" decoding="async"></a><figcaption><b>S06</b><span>Docker Hub repository created</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S07"><a href="#view-S07" aria-label="Open S07 full size"><img src="screenshots/S07-DockerHub-image-pushed.png" alt="S07: Docker image pushed to Docker Hub" loading="lazy" decoding="async"></a><figcaption><b>S07</b><span>Docker image pushed</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S08"><a href="#view-S08" aria-label="Open S08 full size"><img src="screenshots/S08-DockerHub-image-verified.png" alt="S08: Docker Hub image verified" loading="lazy" decoding="async"></a><figcaption><b>S08</b><span>Docker Hub image verified</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="evidence-group">
+        <div class="evidence-group-title"><span>02</span><h3>AWS EC2 deployment</h3><p>S09–S16</p></div>
+        <div class="evidence-grid">
+          <figure class="evidence-card" id="shot-S09"><a href="#view-S09" aria-label="Open S09 full size"><img src="screenshots/S09-AWS-zero-spend-budget-created.png" alt="S09: AWS zero-spend budget created" loading="lazy" decoding="async"></a><figcaption><b>S09</b><span>AWS budget alert configured</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S10"><a href="#view-S10" aria-label="Open S10 full size"><img src="screenshots/S10-EC2-instance-running.png" alt="S10: EC2 instance running" loading="lazy" decoding="async"></a><figcaption><b>S10</b><span>EC2 instance running</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S11"><a href="#view-S11" aria-label="Open S11 full size"><img src="screenshots/S11-SSH-connection-succefull-via-MobaXterm.png" alt="S11: SSH connection through MobaXterm" loading="lazy" decoding="async"></a><figcaption><b>S11</b><span>SSH connection via MobaXterm</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S12"><a href="#view-S12" aria-label="Open S12 full size"><img src="screenshots/S12-docker-access-verified.png" alt="S12: Docker access verified on EC2" loading="lazy" decoding="async"></a><figcaption><b>S12</b><span>Docker access verified</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S13"><a href="#view-S13" aria-label="Open S13 full size"><img src="screenshots/S13-docker-image-pulled-ec2.png" alt="S13: Docker image pulled on EC2" loading="lazy" decoding="async"></a><figcaption><b>S13</b><span>Docker image pulled on EC2</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S14"><a href="#view-S14" aria-label="Open S14 full size"><img src="screenshots/S14-EC2-docker-container-running.png" alt="S14: Docker container running on EC2" loading="lazy" decoding="async"></a><figcaption><b>S14</b><span>Container running on EC2</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S15"><a href="#view-S15" aria-label="Open S15 full size"><img src="screenshots/S15-Website-live-on-EC2.png" alt="S15: Website live on EC2 during project deployment" loading="lazy" decoding="async"></a><figcaption><b>S15</b><span>Website live on EC2 during testing</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S16"><a href="#view-S16" aria-label="Open S16 full size"><img src="screenshots/S16-IAM-role-Attached.png" alt="S16: IAM role attached to EC2" loading="lazy" decoding="async"></a><figcaption><b>S16</b><span>IAM role attached</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="evidence-group">
+        <div class="evidence-group-title"><span>03</span><h3>CloudWatch monitoring &amp; SNS</h3><p>S17–S25</p></div>
+        <div class="evidence-grid">
+          <figure class="evidence-card" id="shot-S17"><a href="#view-S17" aria-label="Open S17 full size"><img src="screenshots/S17-Cloudwatch-agent-installed.png" alt="S17: CloudWatch Agent installed" loading="lazy" decoding="async"></a><figcaption><b>S17</b><span>CloudWatch Agent installed</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S18"><a href="#view-S18" aria-label="Open S18 full size"><img src="screenshots/S18-Cloudwatch-configuration-verified.png" alt="S18: CloudWatch Agent configuration verified" loading="lazy" decoding="async"></a><figcaption><b>S18</b><span>Agent configuration verified</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S19"><a href="#view-S19" aria-label="Open S19 full size"><img src="screenshots/S19-Cloudwatch-Memory-Disk-Metrics-Verified.png" alt="S19: CloudWatch memory and disk metrics verified" loading="lazy" decoding="async"></a><figcaption><b>S19</b><span>Memory and disk metrics verified</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S20"><a href="#view-S20" aria-label="Open S20 full size"><img src="screenshots/S20-Cloudwatch-Memory-Alarm-Configuration.png" alt="S20: CloudWatch memory alarm configuration" loading="lazy" decoding="async"></a><figcaption><b>S20</b><span>Memory alarm configuration</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S21"><a href="#view-S21" aria-label="Open S21 full size"><img src="screenshots/S21-Cloudwatch-Memory-Alarm-Created.png" alt="S21: CloudWatch memory alarm created" loading="lazy" decoding="async"></a><figcaption><b>S21</b><span>Memory alarm created</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S22"><a href="#view-S22" aria-label="Open S22 full size"><img src="screenshots/S22-Cloudwatch-Memory-Alarm-Created.png" alt="S22: Additional CloudWatch memory alarm evidence" loading="lazy" decoding="async"></a><figcaption><b>S22</b><span>Memory alarm verification evidence</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S23"><a href="#view-S23" aria-label="Open S23 full size"><img src="screenshots/S23-SNS-Email-Confirmed.png" alt="S23: SNS email subscription confirmed" loading="lazy" decoding="async"></a><figcaption><b>S23</b><span>SNS email subscription confirmed</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S24"><a href="#view-S24" aria-label="Open S24 full size"><img src="screenshots/S24-Cloudwatch-Disk-Alarm-Created.png" alt="S24: CloudWatch disk alarm created" loading="lazy" decoding="async"></a><figcaption><b>S24</b><span>Disk alarm created</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S25"><a href="#view-S25" aria-label="Open S25 full size"><img src="screenshots/S25-Cloudwatch-All-Alarms-OK.png" alt="S25: CloudWatch alarms in OK state" loading="lazy" decoding="async"></a><figcaption><b>S25</b><span>All alarms in OK state</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="evidence-group">
+        <div class="evidence-group-title"><span>04</span><h3>Incident recovery &amp; Linux automation</h3><p>S26–S33</p></div>
+        <div class="evidence-grid">
+          <figure class="evidence-card" id="shot-S26"><a href="#view-S26" aria-label="Open S26 full size"><img src="screenshots/S26-Docker-container-before-incident.png" alt="S26: Docker container before controlled incident" loading="lazy" decoding="async"></a><figcaption><b>S26</b><span>Container before incident</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S27"><a href="#view-S27" aria-label="Open S27 full size"><img src="screenshots/S27-Docker-Container-Stopped.png" alt="S27: Docker container stopped" loading="lazy" decoding="async"></a><figcaption><b>S27</b><span>Container stopped</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S28"><a href="#view-S28" aria-label="Open S28 full size"><img src="screenshots/S28-Docker-logs-error-Analysis.png" alt="S28: Docker logs inspected during troubleshooting" loading="lazy" decoding="async"></a><figcaption><b>S28</b><span>Docker logs analysis</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S29"><a href="#view-S29" aria-label="Open S29 full size"><img src="screenshots/S29-Docker-container-Recovery.png" alt="S29: Docker container recovery verification" loading="lazy" decoding="async"></a><figcaption><b>S29</b><span>Container recovery verification</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S30"><a href="#view-S30" aria-label="Open S30 full size"><img src="screenshots/S30-Website-before-recovery.png" alt="S30: Website unavailable before recovery" loading="lazy" decoding="async"></a><figcaption><b>S30</b><span>Website before recovery</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S31"><a href="#view-S31" aria-label="Open S31 full size"><img src="screenshots/S31-Website-after-recovery-working.png" alt="S31: Website restored after container recovery" loading="lazy" decoding="async"></a><figcaption><b>S31</b><span>Website after recovery</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S32"><a href="#view-S32" aria-label="Open S32 full size"><img src="screenshots/S32-Bash-server-Health-Check-Automation.png" alt="S32: Bash server health-check output" loading="lazy" decoding="async"></a><figcaption><b>S32</b><span>Bash health-check output</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S33"><a href="#view-S33" aria-label="Open S33 full size"><img src="screenshots/S33-Cron-based-automated-monitoring.png" alt="S33: Cron scheduled health checks and output log" loading="lazy" decoding="async"></a><figcaption><b>S33</b><span>Cron schedule and log</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="evidence-group evidence-final">
+        <div class="evidence-group-title"><span>05</span><h3>Manual alarm test &amp; email confirmation</h3><p>S34–S35</p></div>
+        <div class="evidence-grid evidence-featured">
+          <figure class="evidence-card" id="shot-S34"><a href="#view-S34" aria-label="Open S34 full size"><img src="screenshots/S34-triggerd-alarm-testing.png" alt="S34: CloudShell command and memory alarm manually set to ALARM" loading="lazy" decoding="async"></a><figcaption><b>S34</b><span>Manual alarm-state test in CloudShell</span></figcaption></figure>
+          <figure class="evidence-card" id="shot-S35"><a href="#view-S35" aria-label="Open S35 full size"><img src="screenshots/S35-Cloudwatch-SNS-Email-Verified.png" alt="S35: AWS CloudWatch alarm state-change email received" loading="lazy" decoding="async"></a><figcaption><b>S35</b><span>CloudWatch SNS email received</span></figcaption></figure>
+        </div>
+      </div>
+      <div class="additional-evidence"><span class="card-label">ADDITIONAL SUPPORTING SCREENSHOTS</span><div><a href="screenshots/python-boto3-setup.png" target="_blank" rel="noopener">Python / Boto3 environment setup ↗</a><a href="screenshots/Troubleshoot-docker-container-recovery.png" target="_blank" rel="noopener">Docker recovery troubleshooting notes ↗</a></div></div>
+    </section>
+
+    <section class="section conclusion-section">
+      <div class="container conclusion-panel">
+        <div><p class="section-kicker">PROJECT OUTCOME</p><h2>Build it. Observe it.<br><span>Troubleshoot it responsibly.</span></h2><p>This project provided practical exposure to containerized web hosting, AWS infrastructure, Linux administration, monitoring, notifications, scripting and controlled incident recovery. It also reinforced cost awareness through resource cleanup after validation.</p></div>
+        <div class="outcome-list"><div><b>01</b><span>Deploy a Dockerized website on EC2</span></div><div><b>02</b><span>Monitor CPU, memory and disk signals</span></div><div><b>03</b><span>Verify SNS email alert delivery</span></div><div><b>04</b><span>Automate checks and troubleshoot containers</span></div><div><b>05</b><span>Decommission unused project resources</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="footer-name" href="#home">NILESH INDRADEV YADAV</a><p>Hands-on AWS, Docker, MobaXterm SSH, Linux administration and monitoring project.</p></div>
+      <div class="footer-contact"><span class="card-label">CONNECT</span><a href="https://www.linkedin.com/in/nilesh-yadav-922951349" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a href="https://github.com/nileshyadav2803" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div>
+      <div class="footer-contact"><span class="card-label">PROJECT</span><a href="#architecture">Architecture</a><a href="#evidence">Implementation evidence</a><a href="#cleanup">AWS cleanup summary</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 NILESH INDRADEV YADAV</span><span>BUILT WITH HTML &amp; CSS</span><a href="#home">BACK TO TOP ↑</a></div>
+  </footer>
+  <div class="lightbox" id="view-S01" role="dialog" aria-label="S01: Initial project folder structure"><a class="lb-backdrop" href="#shot-S01" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S01-initial%20structure.png" alt="S01: Initial project folder structure" loading="lazy" decoding="async"><figcaption><b>S01</b> Initial project structure</figcaption></figure><a class="lb-nav lb-next" href="#view-S02" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S01">Close ✕</a></div>
+  <div class="lightbox" id="view-S02" role="dialog" aria-label="S02: Website running locally"><a class="lb-backdrop" href="#shot-S02" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S02-web-running-local.png" alt="S02: Website running locally" loading="lazy" decoding="async"><figcaption><b>S02</b> Website running locally</figcaption></figure><a class="lb-nav lb-prev" href="#view-S01" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S03" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S02">Close ✕</a></div>
+  <div class="lightbox" id="view-S03" role="dialog" aria-label="S03: Dockerfile configuration"><a class="lb-backdrop" href="#shot-S03" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S03-Dockerfile-configuration.png" alt="S03: Dockerfile configuration" loading="lazy" decoding="async"><figcaption><b>S03</b> Dockerfile configuration</figcaption></figure><a class="lb-nav lb-prev" href="#view-S02" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S04" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S03">Close ✕</a></div>
+  <div class="lightbox" id="view-S04" role="dialog" aria-label="S04: Docker container running"><a class="lb-backdrop" href="#shot-S04" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S04-docker-container-running.png" alt="S04: Docker container running" loading="lazy" decoding="async"><figcaption><b>S04</b> Docker container running</figcaption></figure><a class="lb-nav lb-prev" href="#view-S03" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S05" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S04">Close ✕</a></div>
+  <div class="lightbox" id="view-S05" role="dialog" aria-label="S05: Website served from local Docker container"><a class="lb-backdrop" href="#shot-S05" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S05-Docker-web-running%20.png" alt="S05: Website served from local Docker container" loading="lazy" decoding="async"><figcaption><b>S05</b> Website served by Docker</figcaption></figure><a class="lb-nav lb-prev" href="#view-S04" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S06" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S05">Close ✕</a></div>
+  <div class="lightbox" id="view-S06" role="dialog" aria-label="S06: Docker Hub repository created"><a class="lb-backdrop" href="#shot-S06" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S06-DockerHub-repository-created.png" alt="S06: Docker Hub repository created" loading="lazy" decoding="async"><figcaption><b>S06</b> Docker Hub repository created</figcaption></figure><a class="lb-nav lb-prev" href="#view-S05" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S07" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S06">Close ✕</a></div>
+  <div class="lightbox" id="view-S07" role="dialog" aria-label="S07: Docker image pushed to Docker Hub"><a class="lb-backdrop" href="#shot-S07" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S07-DockerHub-image-pushed.png" alt="S07: Docker image pushed to Docker Hub" loading="lazy" decoding="async"><figcaption><b>S07</b> Docker image pushed</figcaption></figure><a class="lb-nav lb-prev" href="#view-S06" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S08" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S07">Close ✕</a></div>
+  <div class="lightbox" id="view-S08" role="dialog" aria-label="S08: Docker Hub image verified"><a class="lb-backdrop" href="#shot-S08" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S08-DockerHub-image-verified.png" alt="S08: Docker Hub image verified" loading="lazy" decoding="async"><figcaption><b>S08</b> Docker Hub image verified</figcaption></figure><a class="lb-nav lb-prev" href="#view-S07" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S09" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S08">Close ✕</a></div>
+  <div class="lightbox" id="view-S09" role="dialog" aria-label="S09: AWS zero-spend budget created"><a class="lb-backdrop" href="#shot-S09" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S09-AWS-zero-spend-budget-created.png" alt="S09: AWS zero-spend budget created" loading="lazy" decoding="async"><figcaption><b>S09</b> AWS budget alert configured</figcaption></figure><a class="lb-nav lb-prev" href="#view-S08" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S10" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S09">Close ✕</a></div>
+  <div class="lightbox" id="view-S10" role="dialog" aria-label="S10: EC2 instance running"><a class="lb-backdrop" href="#shot-S10" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S10-EC2-instance-running.png" alt="S10: EC2 instance running" loading="lazy" decoding="async"><figcaption><b>S10</b> EC2 instance running</figcaption></figure><a class="lb-nav lb-prev" href="#view-S09" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S11" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S10">Close ✕</a></div>
+  <div class="lightbox" id="view-S11" role="dialog" aria-label="S11: SSH connection through MobaXterm"><a class="lb-backdrop" href="#shot-S11" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S11-SSH-connection-succefull-via-MobaXterm.png" alt="S11: SSH connection through MobaXterm" loading="lazy" decoding="async"><figcaption><b>S11</b> SSH connection via MobaXterm</figcaption></figure><a class="lb-nav lb-prev" href="#view-S10" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S12" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S11">Close ✕</a></div>
+  <div class="lightbox" id="view-S12" role="dialog" aria-label="S12: Docker access verified on EC2"><a class="lb-backdrop" href="#shot-S12" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S12-docker-access-verified.png" alt="S12: Docker access verified on EC2" loading="lazy" decoding="async"><figcaption><b>S12</b> Docker access verified</figcaption></figure><a class="lb-nav lb-prev" href="#view-S11" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S13" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S12">Close ✕</a></div>
+  <div class="lightbox" id="view-S13" role="dialog" aria-label="S13: Docker image pulled on EC2"><a class="lb-backdrop" href="#shot-S13" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S13-docker-image-pulled-ec2.png" alt="S13: Docker image pulled on EC2" loading="lazy" decoding="async"><figcaption><b>S13</b> Docker image pulled on EC2</figcaption></figure><a class="lb-nav lb-prev" href="#view-S12" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S14" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S13">Close ✕</a></div>
+  <div class="lightbox" id="view-S14" role="dialog" aria-label="S14: Docker container running on EC2"><a class="lb-backdrop" href="#shot-S14" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S14-EC2-docker-container-running.png" alt="S14: Docker container running on EC2" loading="lazy" decoding="async"><figcaption><b>S14</b> Container running on EC2</figcaption></figure><a class="lb-nav lb-prev" href="#view-S13" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S15" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S14">Close ✕</a></div>
+  <div class="lightbox" id="view-S15" role="dialog" aria-label="S15: Website live on EC2 during project deployment"><a class="lb-backdrop" href="#shot-S15" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S15-Website-live-on-EC2.png" alt="S15: Website live on EC2 during project deployment" loading="lazy" decoding="async"><figcaption><b>S15</b> Website live on EC2 during testing</figcaption></figure><a class="lb-nav lb-prev" href="#view-S14" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S16" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S15">Close ✕</a></div>
+  <div class="lightbox" id="view-S16" role="dialog" aria-label="S16: IAM role attached to EC2"><a class="lb-backdrop" href="#shot-S16" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S16-IAM-role-Attached.png" alt="S16: IAM role attached to EC2" loading="lazy" decoding="async"><figcaption><b>S16</b> IAM role attached</figcaption></figure><a class="lb-nav lb-prev" href="#view-S15" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S17" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S16">Close ✕</a></div>
+  <div class="lightbox" id="view-S17" role="dialog" aria-label="S17: CloudWatch Agent installed"><a class="lb-backdrop" href="#shot-S17" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S17-Cloudwatch-agent-installed.png" alt="S17: CloudWatch Agent installed" loading="lazy" decoding="async"><figcaption><b>S17</b> CloudWatch Agent installed</figcaption></figure><a class="lb-nav lb-prev" href="#view-S16" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S18" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S17">Close ✕</a></div>
+  <div class="lightbox" id="view-S18" role="dialog" aria-label="S18: CloudWatch Agent configuration verified"><a class="lb-backdrop" href="#shot-S18" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S18-Cloudwatch-configuration-verified.png" alt="S18: CloudWatch Agent configuration verified" loading="lazy" decoding="async"><figcaption><b>S18</b> Agent configuration verified</figcaption></figure><a class="lb-nav lb-prev" href="#view-S17" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S19" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S18">Close ✕</a></div>
+  <div class="lightbox" id="view-S19" role="dialog" aria-label="S19: CloudWatch memory and disk metrics verified"><a class="lb-backdrop" href="#shot-S19" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S19-Cloudwatch-Memory-Disk-Metrics-Verified.png" alt="S19: CloudWatch memory and disk metrics verified" loading="lazy" decoding="async"><figcaption><b>S19</b> Memory and disk metrics verified</figcaption></figure><a class="lb-nav lb-prev" href="#view-S18" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S20" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S19">Close ✕</a></div>
+  <div class="lightbox" id="view-S20" role="dialog" aria-label="S20: CloudWatch memory alarm configuration"><a class="lb-backdrop" href="#shot-S20" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S20-Cloudwatch-Memory-Alarm-Configuration.png" alt="S20: CloudWatch memory alarm configuration" loading="lazy" decoding="async"><figcaption><b>S20</b> Memory alarm configuration</figcaption></figure><a class="lb-nav lb-prev" href="#view-S19" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S21" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S20">Close ✕</a></div>
+  <div class="lightbox" id="view-S21" role="dialog" aria-label="S21: CloudWatch memory alarm created"><a class="lb-backdrop" href="#shot-S21" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S21-Cloudwatch-Memory-Alarm-Created.png" alt="S21: CloudWatch memory alarm created" loading="lazy" decoding="async"><figcaption><b>S21</b> Memory alarm created</figcaption></figure><a class="lb-nav lb-prev" href="#view-S20" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S22" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S21">Close ✕</a></div>
+  <div class="lightbox" id="view-S22" role="dialog" aria-label="S22: Additional CloudWatch memory alarm evidence"><a class="lb-backdrop" href="#shot-S22" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S22-Cloudwatch-Memory-Alarm-Created.png" alt="S22: Additional CloudWatch memory alarm evidence" loading="lazy" decoding="async"><figcaption><b>S22</b> Memory alarm verification evidence</figcaption></figure><a class="lb-nav lb-prev" href="#view-S21" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S23" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S22">Close ✕</a></div>
+  <div class="lightbox" id="view-S23" role="dialog" aria-label="S23: SNS email subscription confirmed"><a class="lb-backdrop" href="#shot-S23" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S23-SNS-Email-Confirmed.png" alt="S23: SNS email subscription confirmed" loading="lazy" decoding="async"><figcaption><b>S23</b> SNS email subscription confirmed</figcaption></figure><a class="lb-nav lb-prev" href="#view-S22" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S24" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S23">Close ✕</a></div>
+  <div class="lightbox" id="view-S24" role="dialog" aria-label="S24: CloudWatch disk alarm created"><a class="lb-backdrop" href="#shot-S24" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S24-Cloudwatch-Disk-Alarm-Created.png" alt="S24: CloudWatch disk alarm created" loading="lazy" decoding="async"><figcaption><b>S24</b> Disk alarm created</figcaption></figure><a class="lb-nav lb-prev" href="#view-S23" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S25" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S24">Close ✕</a></div>
+  <div class="lightbox" id="view-S25" role="dialog" aria-label="S25: CloudWatch alarms in OK state"><a class="lb-backdrop" href="#shot-S25" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S25-Cloudwatch-All-Alarms-OK.png" alt="S25: CloudWatch alarms in OK state" loading="lazy" decoding="async"><figcaption><b>S25</b> All alarms in OK state</figcaption></figure><a class="lb-nav lb-prev" href="#view-S24" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S26" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S25">Close ✕</a></div>
+  <div class="lightbox" id="view-S26" role="dialog" aria-label="S26: Docker container before controlled incident"><a class="lb-backdrop" href="#shot-S26" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S26-Docker-container-before-incident.png" alt="S26: Docker container before controlled incident" loading="lazy" decoding="async"><figcaption><b>S26</b> Container before incident</figcaption></figure><a class="lb-nav lb-prev" href="#view-S25" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S27" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S26">Close ✕</a></div>
+  <div class="lightbox" id="view-S27" role="dialog" aria-label="S27: Docker container stopped"><a class="lb-backdrop" href="#shot-S27" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S27-Docker-Container-Stopped.png" alt="S27: Docker container stopped" loading="lazy" decoding="async"><figcaption><b>S27</b> Container stopped</figcaption></figure><a class="lb-nav lb-prev" href="#view-S26" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S28" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S27">Close ✕</a></div>
+  <div class="lightbox" id="view-S28" role="dialog" aria-label="S28: Docker logs inspected during troubleshooting"><a class="lb-backdrop" href="#shot-S28" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S28-Docker-logs-error-Analysis.png" alt="S28: Docker logs inspected during troubleshooting" loading="lazy" decoding="async"><figcaption><b>S28</b> Docker logs analysis</figcaption></figure><a class="lb-nav lb-prev" href="#view-S27" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S29" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S28">Close ✕</a></div>
+  <div class="lightbox" id="view-S29" role="dialog" aria-label="S29: Docker container recovery verification"><a class="lb-backdrop" href="#shot-S29" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S29-Docker-container-Recovery.png" alt="S29: Docker container recovery verification" loading="lazy" decoding="async"><figcaption><b>S29</b> Container recovery verification</figcaption></figure><a class="lb-nav lb-prev" href="#view-S28" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S30" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S29">Close ✕</a></div>
+  <div class="lightbox" id="view-S30" role="dialog" aria-label="S30: Website unavailable before recovery"><a class="lb-backdrop" href="#shot-S30" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S30-Website-before-recovery.png" alt="S30: Website unavailable before recovery" loading="lazy" decoding="async"><figcaption><b>S30</b> Website before recovery</figcaption></figure><a class="lb-nav lb-prev" href="#view-S29" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S31" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S30">Close ✕</a></div>
+  <div class="lightbox" id="view-S31" role="dialog" aria-label="S31: Website restored after container recovery"><a class="lb-backdrop" href="#shot-S31" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S31-Website-after-recovery-working.png" alt="S31: Website restored after container recovery" loading="lazy" decoding="async"><figcaption><b>S31</b> Website after recovery</figcaption></figure><a class="lb-nav lb-prev" href="#view-S30" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S32" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S31">Close ✕</a></div>
+  <div class="lightbox" id="view-S32" role="dialog" aria-label="S32: Bash server health-check output"><a class="lb-backdrop" href="#shot-S32" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S32-Bash-server-Health-Check-Automation.png" alt="S32: Bash server health-check output" loading="lazy" decoding="async"><figcaption><b>S32</b> Bash health-check output</figcaption></figure><a class="lb-nav lb-prev" href="#view-S31" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S33" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S32">Close ✕</a></div>
+  <div class="lightbox" id="view-S33" role="dialog" aria-label="S33: Cron scheduled health checks and output log"><a class="lb-backdrop" href="#shot-S33" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S33-Cron-based-automated-monitoring.png" alt="S33: Cron scheduled health checks and output log" loading="lazy" decoding="async"><figcaption><b>S33</b> Cron schedule and log</figcaption></figure><a class="lb-nav lb-prev" href="#view-S32" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S34" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S33">Close ✕</a></div>
+  <div class="lightbox" id="view-S34" role="dialog" aria-label="S34: CloudShell command and memory alarm manually set to ALARM"><a class="lb-backdrop" href="#shot-S34" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S34-triggerd-alarm-testing.png" alt="S34: CloudShell command and memory alarm manually set to ALARM" loading="lazy" decoding="async"><figcaption><b>S34</b> Manual alarm-state test in CloudShell</figcaption></figure><a class="lb-nav lb-prev" href="#view-S33" aria-label="Previous screenshot">‹</a><a class="lb-nav lb-next" href="#view-S35" aria-label="Next screenshot">›</a><a class="lb-close" href="#shot-S34">Close ✕</a></div>
+  <div class="lightbox" id="view-S35" role="dialog" aria-label="S35: AWS CloudWatch alarm state-change email received"><a class="lb-backdrop" href="#shot-S35" aria-label="Close"></a><figure class="lb-figure"><img src="screenshots/S35-Cloudwatch-SNS-Email-Verified.png" alt="S35: AWS CloudWatch alarm state-change email received" loading="lazy" decoding="async"><figcaption><b>S35</b> CloudWatch SNS email received</figcaption></figure><a class="lb-nav lb-prev" href="#view-S34" aria-label="Previous screenshot">‹</a><a class="lb-close" href="#shot-S35">Close ✕</a></div>
+</body>
+</html>
