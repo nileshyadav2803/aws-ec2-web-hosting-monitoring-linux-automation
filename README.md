@@ -1,4 +1,5 @@
 # AWS EC2 Web Hosting, Docker Deployment, Monitoring & Linux Automation
+live link -https://nileshyadav2803.github.io/aws-ec2-web-hosting-monitoring-linux-automation/
 
 A hands-on AWS and Linux operations project by **Nilesh Indradev Yadav**. The project covers building a static website, packaging it with Docker and Nginx, publishing the container image to Docker Hub, deploying it on Amazon EC2, configuring CloudWatch monitoring and SNS email notifications, automating server checks, and investigating container downtime.
 
